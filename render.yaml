@@ -18,6 +18,9 @@ services:
         name: Permissions-Policy
         value: camera=(), microphone=(), geolocation=()
       - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+      - path: /*
         name: Content-Security-Policy
         value: "default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'self'; connect-src https://neferu-api.onrender.com; frame-ancestors 'none'"
   - type: web
