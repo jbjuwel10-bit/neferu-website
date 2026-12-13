@@ -57,6 +57,13 @@ footer b{color:#d4af37}
 <div id="projects"></div>
 <p class="note" id="empty" hidden>No match found.</p>
 
+<h2 data-en="You May Also Like" data-bn="আরও দেখতে পারো">You May Also Like</h2>
+<div class="grid">
+<div class="card">🤖<br>J'Neferu<br><span style="color:#9a8f6d">Telegram Bot</span></div>
+<div class="card">📶<br>Hotspot Limit<br><span style="color:#9a8f6d">Android App</span></div>
+<div class="card">✍️<br>Neferu Writing<br><span style="color:#9a8f6d">Coming Soon</span></div>
+<div class="card">🌐<br>Neferu Website<br><span style="color:#9a8f6d">neferu.onrender.com</span></div>
+</div>
 <h2 data-en="Want Something Built?" data-bn="কিছু বানাতে চাও?">Want Something Built?</h2>
 <div class="grid">
 <div class="card">📱 <span data-en="Custom App" data-bn="কাস্টম অ্যাপ">Custom App</span></div>
@@ -88,7 +95,7 @@ footer b{color:#d4af37}
 <div class="card">f<br>Facebook</div>
 </div>
 
-<footer>Made by <b>Juwel Ahmed</b></footer>
+<footer><p style="line-height:2">Privacy Policy • Terms of Service • DMCA<br>Made by <b>Neferu</b></p></footer>
 <script>
 "use strict";
 const PROJECTS=[
@@ -109,6 +116,17 @@ const PROJECTS=[
   btn:{en:"Coming Soon",bn:"শীঘ্রই আসছে"},url:"#",soon:true}
 ];
 const CATS=[["all",{en:"All",bn:"সব"}],["app",{en:"Apps",bn:"অ্যাপ"}],["bot",{en:"Bots",bn:"বট"}],["web",{en:"Websites",bn:"ওয়েবসাইট"}]];
+
+const INFO={
+ jneferu:{developer:"Neferu",category:{en:"AI Assistant",bn:"AI সহকারী"},age:"13+",languages:{en:"Bengali, Banglish, English",bn:"বাংলা, বাংলিশ, English"},type:{en:"Telegram Bot",bn:"টেলিগ্রাম বট"},size:"—",date:"Dec 13, 2026",pkg:"Telegram",sha:"—"},
+ hotspot:{developer:"Neferu",category:{en:"Tools",bn:"টুলস"},age:"3+",languages:{en:"English, Bengali",bn:"English, বাংলা"},type:"APK",size:"4.3 MB",date:"Dec 13, 2026",pkg:"com.juwel.hotspotlimit",sha:{en:"Shown with the download file",bn:"ডাউনলোড ফাইলের সঙ্গে দেওয়া হবে"}},
+ writing:{developer:"Neferu",category:{en:"Productivity",bn:"প্রোডাক্টিভিটি"},age:"13+",languages:{en:"Bengali, English",bn:"বাংলা, English"},type:{en:"Android App",bn:"অ্যান্ড্রয়েড অ্যাপ"},size:"—",date:{en:"Coming soon",bn:"শীঘ্রই"},pkg:"—",sha:"—"}
+};
+const L={info:{en:"App Information",bn:"অ্যাপের তথ্য"},dev:{en:"Developer",bn:"ডেভেলপার"},cat:{en:"Category",bn:"ভাগ"},age:{en:"Age rating",bn:"বয়স"},lang:{en:"Languages",bn:"ভাষা"},type:{en:"File type",bn:"ফাইলের ধরন"},size:{en:"Size",bn:"আকার"},date:{en:"Updated",bn:"আপডেট"},pkg:{en:"Package name",bn:"প্যাকেজের নাম"},sha:"SHA-256",sec:{en:"🛡️ Security checked — no secrets in code, HTTPS, security headers",bn:"🛡️ সিকিউরিটি যাচাই করা — কোডে কোনো গোপন তথ্য নেই, HTTPS, নিরাপত্তা হেডার"},similar:{en:"You may also like",bn:"আরও দেখতে পারো"}};
+const pick=v=>typeof v==="string"?v:v[lang];
+function infoHtml(p){const i=INFO[p.id];if(!i)return"";
+ const row=(k,v)=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #2a2108"><span style="color:#9a8f6d">${k}</span><b style="text-align:right;word-break:break-all">${esc(pick(v))}</b></div>`;
+ return `<div class="shot"><b style="color:#e8c766">${L.info[lang]}</b>${row(L.dev[lang],i.developer)}${row(L.cat[lang],i.category)}${row(L.age[lang],i.age)}${row(L.lang[lang],i.languages)}${row(L.type[lang],i.type)}${row(L.size[lang],i.size)}${row(L.date[lang],i.date)}${row(L.pkg[lang],i.pkg)}${row(L.sha,i.sha)}<p style="margin-top:10px">${L.sec[lang]}</p></div>`;}
 let lang="en",cat="all";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -127,7 +145,7 @@ function renderProjects(){
   <h3>${esc(p.name)}</h3>
   <p>${esc(p.desc[lang])}</p>
   <div class="shot">${esc(p.shot[lang])}</div>
-  <div class="meta">${esc(p.version)} • ${esc(p.changelog[lang])}<br>⬇ ${c[p.id]||0} ${lang==="bn"?"বার ডাউনলোড হয়েছে":"downloads"}</div>
+  ${infoHtml(p)}<div class="meta">${esc(p.version)} • ${esc(p.changelog[lang])}<br>⬇ ${c[p.id]||0} ${lang==="bn"?"বার ডাউনলোড হয়েছে":"downloads"}</div>
   <button class="btn ${p.soon?"ghost":""}" data-dl="${p.id}">${esc(p.btn[lang])}</button>
   <button class="share" data-share="${esc(p.name)}">${lang==="bn"?"🔗 শেয়ার করো":"🔗 Share"}</button>
  </div>`).join("");
