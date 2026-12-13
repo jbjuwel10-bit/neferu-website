@@ -103,7 +103,7 @@ const PROJECTS=[
   desc:{en:"My personal AI assistant. It chats in Bengali and Banglish, answers questions, and helps with stories and poetry.",bn:"আমার ব্যক্তিগত AI সহকারী। বাংলায় আর বাংলিশে কথা বলে, প্রশ্নের উত্তর দেয়, গল্প-কবিতায় সাহায্য করে।"},
   shot:{en:"💬 Hello! How are you? How can I help you today?",bn:"💬 হ্যালো! কেমন আছো তুমি? আজ তোমাকে কীভাবে সাহায্য করতে পারি বলো?"},
   changelog:{en:"Latest: owner-only lock, /myid, /reset, newest Gemini model.",bn:"সর্বশেষ: শুধু মালিকের লক, /myid, /reset, নতুন Gemini মডেল।"},
-  btn:{en:"Open on Telegram",bn:"Telegram-এ খোলো"},url:"#"},
+  btn:{en:"Open on Telegram",bn:"Telegram-এ খোলো"},url:"https://t.me/JNeferuBot"},
  {id:"hotspot",cat:"app",tag:{en:"📱 Android App • Ready",bn:"📱 অ্যান্ড্রয়েড অ্যাপ • তৈরি"},name:"Hotspot Limit",version:"v1.0",
   desc:{en:"See how much data each person uses on your hotspot, set separate MB limits for two people — the hotspot turns off when a limit is reached.",bn:"হটস্পটে কে কত MB ব্যবহার করলো দেখো, দুজনের জন্য আলাদা লিমিট বসাও — লিমিট শেষ হলেই হটস্পট বন্ধ।"},
   shot:{en:"📶 Person 1: 320 / 500 MB • Person 2: 120 / 300 MB",bn:"📶 ১ম জন: ৩২০ / ৫০০ MB • ২য় জন: ১২০ / ৩০০ MB"},
@@ -151,7 +151,10 @@ function renderProjects(){
  </div>`).join("");
  document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{
    const c2=counts();c2[b.dataset.dl]=(c2[b.dataset.dl]||0)+1;
-   localStorage.setItem("neferu_counts",JSON.stringify(c2));renderProjects();
+   localStorage.setItem("neferu_counts",JSON.stringify(c2));
+   const proj=PROJECTS.find(x=>x.id===b.dataset.dl);
+   if(proj&&proj.url&&proj.url!=="#"){window.open(proj.url,"_blank","noopener");}
+   renderProjects();
  });
  document.querySelectorAll("[data-share]").forEach(b=>b.onclick=async()=>{
    const data={title:"Neferu — "+b.dataset.share,text:b.dataset.share+" by Juwel Ahmed",url:location.href};
