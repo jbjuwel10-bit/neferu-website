@@ -1,0 +1,1 @@
+{"name":"neferu-api","version":"1.0.0","private":true,"type":"commonjs","engines":{"node":">=22"},"scripts":{"start":"node server.js"},"dependencies":{"express":"^5.3.0","pg":"^8.23.1"}}

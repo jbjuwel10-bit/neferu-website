@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'self'; connect-src https://neferu-api.onrender.com">
 <meta name="referrer" content="no-referrer">
 <title>Neferu — Apps & Bots by Juwel Ahmed</title>
 <meta name="description" content="Apps, bots and websites built by Juwel Ahmed. Download and use them.">
@@ -88,6 +88,10 @@ footer b{color:#d4af37}
 <button class="btn ghost" type="submit" data-en="Send Report" data-bn="জানাও">Send Report</button>
 </form>
 
+<p class="note" id="visitorCount"></p>
+<h2 data-en="New App Alerts" data-bn="নতুন অ্যাপের খবর">New App Alerts</h2>
+<form id="subForm"><input id="subEmail" type="email" maxlength="120" placeholder="Your email" required>
+<button class="btn ghost" type="submit" data-en="Notify Me" data-bn="খবর দিও">Notify Me</button></form>
 <h2 data-en="Contact Me" data-bn="যোগাযোগ করো">Contact Me</h2>
 <div class="contact">
 <a class="card" style="text-decoration:none;color:inherit" href="https://wa.me/8801762276532" target="_blank" rel="noopener">💬<br>WhatsApp</a>
@@ -174,6 +178,7 @@ $("reviewForm").onsubmit=e=>{
  let r=[];try{r=JSON.parse(localStorage.getItem("neferu_reviews")||"[]")}catch(err){}
  r.unshift({name,text,stars,approved:false});localStorage.setItem("neferu_reviews_pending",JSON.stringify(r.slice(0,50)));
  e.target.reset();renderReviews();
+ fetch("https://neferu-api.onrender.com/api/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,text,stars})}).catch(()=>{});
  alert(lang==="bn"?"ধন্যবাদ! রিভিউটা অনুমোদনের অপেক্ষায় আছে।":"Thank you! Your review is waiting for approval.");
 };
 $("bugForm").onsubmit=e=>{e.preventDefault();e.target.reset();alert(lang==="bn"?"ধন্যবাদ! সমস্যাটা জানানো হয়েছে।":"Thank you! Your report has been sent.");};
@@ -187,6 +192,38 @@ $("langBtn").onclick=()=>{
  renderCats();renderProjects();renderReviews();
 };
 renderCats();renderProjects();renderReviews();
+
+// Shared backend (counts, reviews, visitors) with local fallback
+const API="https://neferu-api.onrender.com";
+let serverCounts=null;
+async function api(path,opts){const r=await fetch(API+path,opts);if(!r.ok)throw new Error(r.status);return r.json();}
+(async()=>{
+ try{
+  await api("/api/visit",{method:"POST"});
+  const st=await api("/api/stats");serverCounts=st.downloads||{};
+  const vc=document.getElementById("visitorCount");
+  if(vc)vc.textContent="👁 "+st.visitors+(lang==="bn"?" বার ওয়েবসাইট দেখা হয়েছে":" website visits");
+  renderProjects();
+  const rv=await api("/api/reviews");
+  if(rv.reviews&&rv.reviews.length){
+   $("reviews").innerHTML=rv.reviews.map(x=>`<div class="review"><span class="stars">${"★".repeat(x.stars)}</span> <b>${esc(x.name)}</b><br>${esc(x.text)}</div>`).join("");
+  }
+ }catch(e){}
+})();
+const _origCounts=counts;
+counts=function(){return serverCounts||_origCounts();};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-dl]");if(!b)return;
+ api("/api/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({project:b.dataset.dl})})
+  .then(r=>{if(serverCounts)serverCounts[r.project]=r.count;renderProjects();}).catch(()=>{});
+});
+$("subForm").onsubmit=async e=>{
+ e.preventDefault();
+ try{await api("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("subEmail").value.trim()})});
+  alert(lang==="bn"?"ঠিক আছে! নতুন অ্যাপ এলে খবর পাবে।":"Done! You will get new app alerts.");}
+ catch(err){alert(lang==="bn"?"এখন হচ্ছে না, পরে আবার চেষ্টা করো।":"Not working right now, try again later.");}
+ e.target.reset();
+};
 </script>
 </body>
 </html>

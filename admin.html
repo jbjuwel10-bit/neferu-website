@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Neferu Dashboard</title>
+<style>body{background:#0a0a0a;color:#f5ead2;font-family:system-ui,sans-serif;max-width:640px;margin:auto;padding:24px 16px}h1{color:#d4af37}input,button{width:100%;padding:13px;border-radius:999px;margin:8px 0;font-size:16px}input{background:#141414;color:#f5ead2;border:1px solid #3a2f10}button{background:linear-gradient(180deg,#e8c766,#b8912a);border:none;color:#fff;font-weight:700}.card{background:#141414;border:1px solid #3a2f10;border-radius:16px;padding:16px;margin:12px 0;line-height:1.7;word-break:break-word}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}</style></head>
+<body><h1>Neferu Dashboard</h1>
+<input id="pw" type="password" placeholder="Admin password" autocomplete="current-password">
+<button id="load">Load Dashboard</button><div id="out"></div>
+<script>
+"use strict";
+const API="https://neferu-api.onrender.com";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function act(id,action){
+ await fetch(API+"/api/admin/reviews/"+id+"/"+action,{method:"POST",headers:{Authorization:"Bearer "+$("pw").value}});
+ load();
+}
+async function load(){
+ const r=await fetch(API+"/api/admin",{headers:{Authorization:"Bearer "+$("pw").value}});
+ if(!r.ok){$("out").innerHTML='<div class="card">Wrong password or API not ready yet.</div>';return;}
+ const d=await r.json();
+ let h='<div class="card"><b>Visitors:</b> '+d.visitors+'<br><b>Subscribers:</b> '+d.subscribers+'<br><b>Downloads:</b><br>'+
+  (d.downloads.length?d.downloads.map(x=>esc(x.project)+": "+x.count).join("<br>"):"0")+'</div>';
+ h+='<h2>Pending Reviews</h2>'+(d.pendingReviews.length?d.pendingReviews.map(x=>
+  '<div class="card"><b>'+esc(x.name)+'</b> '+'★'.repeat(x.stars)+'<br>'+esc(x.text)+
+  '<div class="row"><button data-a="'+x.id+'">Approve</button><button data-d="'+x.id+'">Delete</button></div></div>').join(""):'<div class="card">None</div>');
+ h+='<h2>Problem Reports</h2>'+(d.reports.length?d.reports.map(x=>'<div class="card">'+esc(x.text)+'</div>').join(""):'<div class="card">None</div>');
+ $("out").innerHTML=h;
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a,"approve"));
+ document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>act(b.dataset.d,"delete"));
+}
+$("load").onclick=load;
+</script></body></html>
