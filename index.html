@@ -200,7 +200,11 @@ let serverCounts=null;
 async function api(path,opts){const r=await fetch(API+path,opts);if(!r.ok)throw new Error(r.status);return r.json();}
 (async()=>{
  try{
-  await api("/api/visit",{method:"POST"});
+  const today=new Date().toDateString();
+  if(localStorage.getItem("neferu_visit_day")!==today){
+   await api("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"});
+   localStorage.setItem("neferu_visit_day",today);
+  }
   const st=await api("/api/stats");serverCounts=st.downloads||{};
   const vc=document.getElementById("visitorCount");
   if(vc)vc.textContent="👁 "+st.visitors+(lang==="bn"?" বার ওয়েবসাইট দেখা হয়েছে":" website visits");
