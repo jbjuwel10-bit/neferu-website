@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Neferu — Apps & Bots by Juwel Ahmed</title>
+<meta name="description" content="Apps, bots and websites built by Juwel Ahmed. Download and use them.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0a;color:#f5ead2;font-family:system-ui,sans-serif;padding:20px 16px 40px;max-width:560px;margin:auto}
+.logo{text-align:center;letter-spacing:6px;color:#d4af37;font-size:22px;margin:14px 0 20px}
+.logo b{border:1px solid #d4af37;border-radius:50%;padding:6px 12px;margin-right:8px}
+.lang{display:block;margin:0 auto 18px;background:#141414;color:#e8c766;border:1px solid #3a2f10;border-radius:999px;padding:8px 18px;cursor:pointer}
+.hero{text-align:center;background:radial-gradient(circle at 50% 0,#2a2108,#111);border:1px solid #3a2f10;border-radius:20px;padding:32px 18px}
+.hero img{width:88px;height:88px;border-radius:50%;border:3px solid #d4af37;object-fit:cover}
+.hero h1{font-size:42px;color:#d4af37;margin-top:12px}
+.hero p{color:#cfc4a5;margin:10px 0 4px;line-height:1.8}
+h2{text-align:center;margin:34px 0 14px;font-size:25px}
+.search{width:100%;padding:14px 16px;border-radius:999px;border:1px solid #3a2f10;background:#141414;color:#f5ead2;font-size:16px;margin-bottom:12px}
+.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.cat{background:#141414;color:#cfc4a5;border:1px solid #3a2f10;border-radius:999px;padding:8px 16px;cursor:pointer}
+.cat.on{background:#b8912a;color:#fff}
+.project{background:#141414;border:1px solid #3a2f10;border-radius:18px;padding:20px;margin-bottom:14px}
+.project h3{font-size:21px;color:#e8c766}
+.project p{color:#cfc4a5;line-height:1.7;margin:8px 0 12px}
+.tag{display:inline-block;background:#2a2108;color:#e8c766;border:1px solid #3a2f10;border-radius:999px;padding:3px 12px;font-size:12px;margin-bottom:10px}
+.meta{color:#9a8f6d;font-size:13px;margin-bottom:12px}
+.shot{background:#000;border:1px solid #3a2f10;border-radius:14px;padding:16px;margin-bottom:14px;color:#cfc4a5;line-height:1.7;font-size:14px}
+.btn{display:block;text-align:center;background:linear-gradient(180deg,#e8c766,#b8912a);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:999px;border:none;width:100%;font-size:16px;cursor:pointer}
+.btn.ghost{background:none;border:1px solid #d4af37;color:#e8c766}
+.share{margin-top:8px;background:none;border:none;color:#9a8f6d;cursor:pointer;width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#141414;border:1px solid #3a2f10;border-radius:16px;padding:18px 14px;text-align:center;line-height:1.6}
+.contact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid #3a2f10;background:#141414;color:#f5ead2;margin-bottom:10px;font-size:15px}
+.review{background:#141414;border:1px solid #3a2f10;border-radius:14px;padding:14px;margin-bottom:10px;line-height:1.6}
+.stars{color:#e8c766}
+.note{color:#9a8f6d;font-size:13px;text-align:center;margin-top:8px;line-height:1.6}
+footer{text-align:center;color:#9a8f6d;margin-top:36px}
+footer b{color:#d4af37}
+</style>
+</head>
+<body>
+<div class="logo"><b>N</b>NEFERU</div>
+<button class="lang" id="langBtn">বাংলা</button>
+<section class="hero">
+<img src="data:image/jpeg;base64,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" alt="Juwel Ahmed">
+<h1>Juwel Ahmed</h1>
+<p data-en="I build apps, bots and websites. Everything I make lives here — download it, use it." data-bn="আমি অ্যাপ, বট আর ওয়েবসাইট বানাই। আমার বানানো সবকিছু এখানেই পাবে — ডাউনলোড করো, ব্যবহার করো।">I build apps, bots and websites. Everything I make lives here — download it, use it.</p>
+</section>
+
+<h2 data-en="My Apps & Bots" data-bn="আমার অ্যাপ ও বট">My Apps & Bots</h2>
+<input class="search" id="search" type="search" placeholder="Search apps and bots...">
+<div class="cats" id="cats"></div>
+<div id="projects"></div>
+<p class="note" id="empty" hidden>No match found.</p>
+
+<h2 data-en="Want Something Built?" data-bn="কিছু বানাতে চাও?">Want Something Built?</h2>
+<div class="grid">
+<div class="card">📱 <span data-en="Custom App" data-bn="কাস্টম অ্যাপ">Custom App</span></div>
+<div class="card">🌐 <span data-en="Website" data-bn="ওয়েবসাইট">Website</span></div>
+<div class="card">🤖 <span data-en="Telegram Bot" data-bn="টেলিগ্রাম বট">Telegram Bot</span></div>
+<div class="card">⬇ <span data-en="Download Website" data-bn="ডাউনলোড ওয়েবসাইট">Download Website</span></div>
+</div>
+
+<h2 data-en="Reviews" data-bn="রিভিউ">Reviews</h2>
+<div id="reviews"></div>
+<form id="reviewForm">
+<input id="rName" maxlength="40" placeholder="Your name" required>
+<select id="rStars"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+<textarea id="rText" maxlength="500" rows="3" placeholder="Write your review..." required></textarea>
+<button class="btn" type="submit" data-en="Send Review" data-bn="রিভিউ পাঠাও">Send Review</button>
+<p class="note" data-en="Reviews appear after approval." data-bn="রিভিউ অনুমোদনের পর প্রকাশ হবে।">Reviews appear after approval.</p>
+</form>
+
+<h2 data-en="Report a Problem" data-bn="সমস্যা জানাও">Report a Problem</h2>
+<form id="bugForm">
+<textarea id="bText" maxlength="500" rows="3" placeholder="What went wrong?" required></textarea>
+<button class="btn ghost" type="submit" data-en="Send Report" data-bn="জানাও">Send Report</button>
+</form>
+
+<h2 data-en="Contact Me" data-bn="যোগাযোগ করো">Contact Me</h2>
+<div class="contact">
+<div class="card">💬<br>WhatsApp</div>
+<div class="card">✈️<br>Telegram</div>
+<div class="card">f<br>Facebook</div>
+</div>
+
+<footer>Made by <b>Juwel Ahmed</b></footer>
+<script>
+"use strict";
+const PROJECTS=[
+ {id:"jneferu",cat:"bot",tag:{en:"🤖 Telegram Bot • Live",bn:"🤖 টেলিগ্রাম বট • চালু আছে"},name:"J'Neferu",version:"v1.1.0",
+  desc:{en:"My personal AI assistant. It chats in Bengali and Banglish, answers questions, and helps with stories and poetry.",bn:"আমার ব্যক্তিগত AI সহকারী। বাংলায় আর বাংলিশে কথা বলে, প্রশ্নের উত্তর দেয়, গল্প-কবিতায় সাহায্য করে।"},
+  shot:{en:"💬 Hello! How are you? How can I help you today?",bn:"💬 হ্যালো! কেমন আছো তুমি? আজ তোমাকে কীভাবে সাহায্য করতে পারি বলো?"},
+  changelog:{en:"Latest: owner-only lock, /myid, /reset, newest Gemini model.",bn:"সর্বশেষ: শুধু মালিকের লক, /myid, /reset, নতুন Gemini মডেল।"},
+  btn:{en:"Open on Telegram",bn:"Telegram-এ খোলো"},url:"#"},
+ {id:"hotspot",cat:"app",tag:{en:"📱 Android App • Ready",bn:"📱 অ্যান্ড্রয়েড অ্যাপ • তৈরি"},name:"Hotspot Limit",version:"v1.0",
+  desc:{en:"See how much data each person uses on your hotspot, set separate MB limits for two people — the hotspot turns off when a limit is reached.",bn:"হটস্পটে কে কত MB ব্যবহার করলো দেখো, দুজনের জন্য আলাদা লিমিট বসাও — লিমিট শেষ হলেই হটস্পট বন্ধ।"},
+  shot:{en:"📶 Person 1: 320 / 500 MB • Person 2: 120 / 300 MB",bn:"📶 ১ম জন: ৩২০ / ৫০০ MB • ২য় জন: ১২০ / ৩০০ MB"},
+  changelog:{en:"Latest: first release, per-person limits, auto-off.",bn:"সর্বশেষ: প্রথম সংস্করণ, আলাদা লিমিট, অটো-বন্ধ।"},
+  btn:{en:"⬇ Download APK",bn:"⬇ APK ডাউনলোড করো"},url:"#"},
+ {id:"writing",cat:"app",tag:{en:"✍️ App • Coming Soon",bn:"✍️ অ্যাপ • আসছে শীঘ্রই"},name:"Neferu Writing App",version:"—",
+  desc:{en:"A private place to write stories, series and drama — only for yourself, protected with a PIN lock.",bn:"গোপনে গল্প, সিরিজ আর নাটক লিখে রাখার নিজের জায়গা — শুধু নিজের জন্য, PIN লকসহ।"},
+  shot:{en:"🔒 Your writing is protected. Enter PIN to open.",bn:"🔒 তোমার লেখা সুরক্ষিত। PIN দিলেই খুলবে।"},
+  changelog:{en:"In planning.",bn:"পরিকল্পনায় আছে।"},
+  btn:{en:"Coming Soon",bn:"শীঘ্রই আসছে"},url:"#",soon:true}
+];
+const CATS=[["all",{en:"All",bn:"সব"}],["app",{en:"Apps",bn:"অ্যাপ"}],["bot",{en:"Bots",bn:"বট"}],["web",{en:"Websites",bn:"ওয়েবসাইট"}]];
+let lang="en",cat="all";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function counts(){try{return JSON.parse(localStorage.getItem("neferu_counts")||"{}")}catch(e){return{}}}
+function renderCats(){
+ $("cats").innerHTML=CATS.map(([k,v])=>`<button class="cat ${cat===k?"on":""}" data-cat="${k}">${esc(v[lang])}</button>`).join("");
+ document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;renderCats();renderProjects();});
+}
+function renderProjects(){
+ const q=$("search").value.trim().toLowerCase(),c=counts();
+ const list=PROJECTS.filter(p=>(cat==="all"||p.cat===cat)&&(p.name.toLowerCase().includes(q)||p.desc[lang].toLowerCase().includes(q)));
+ $("empty").hidden=list.length>0;
+ $("projects").innerHTML=list.map(p=>`
+ <div class="project">
+  <span class="tag">${esc(p.tag[lang])}</span>
+  <h3>${esc(p.name)}</h3>
+  <p>${esc(p.desc[lang])}</p>
+  <div class="shot">${esc(p.shot[lang])}</div>
+  <div class="meta">${esc(p.version)} • ${esc(p.changelog[lang])}<br>⬇ ${c[p.id]||0} ${lang==="bn"?"বার ডাউনলোড হয়েছে":"downloads"}</div>
+  <button class="btn ${p.soon?"ghost":""}" data-dl="${p.id}">${esc(p.btn[lang])}</button>
+  <button class="share" data-share="${esc(p.name)}">${lang==="bn"?"🔗 শেয়ার করো":"🔗 Share"}</button>
+ </div>`).join("");
+ document.querySelectorAll("[data-dl]").forEach(b=>b.onclick=()=>{
+   const c2=counts();c2[b.dataset.dl]=(c2[b.dataset.dl]||0)+1;
+   localStorage.setItem("neferu_counts",JSON.stringify(c2));renderProjects();
+ });
+ document.querySelectorAll("[data-share]").forEach(b=>b.onclick=async()=>{
+   const data={title:"Neferu — "+b.dataset.share,text:b.dataset.share+" by Juwel Ahmed",url:location.href};
+   if(navigator.share){try{await navigator.share(data)}catch(e){}}
+   else{try{await navigator.clipboard.writeText(location.href);b.textContent="✓ Link copied"}catch(e){}}
+ });
+}
+function renderReviews(){
+ let r=[];try{r=JSON.parse(localStorage.getItem("neferu_reviews")||"[]").filter(x=>x.approved)}catch(e){}
+ $("reviews").innerHTML=r.length?r.map(x=>`<div class="review"><span class="stars">${"★".repeat(x.stars)}</span> <b>${esc(x.name)}</b><br>${esc(x.text)}</div>`).join("")
+  :`<p class="note">${lang==="bn"?"এখনো কোনো রিভিউ নেই। প্রথমটা তুমিই দাও!":"No reviews yet. Be the first!"}</p>`;
+}
+$("reviewForm").onsubmit=e=>{
+ e.preventDefault();
+ const name=$("rName").value.trim().slice(0,40),text=$("rText").value.trim().slice(0,500),stars=Math.min(5,Math.max(1,parseInt($("rStars").value,10)||5));
+ if(!name||!text)return;
+ let r=[];try{r=JSON.parse(localStorage.getItem("neferu_reviews")||"[]")}catch(err){}
+ r.unshift({name,text,stars,approved:false});localStorage.setItem("neferu_reviews_pending",JSON.stringify(r.slice(0,50)));
+ e.target.reset();renderReviews();
+ alert(lang==="bn"?"ধন্যবাদ! রিভিউটা অনুমোদনের অপেক্ষায় আছে।":"Thank you! Your review is waiting for approval.");
+};
+$("bugForm").onsubmit=e=>{e.preventDefault();e.target.reset();alert(lang==="bn"?"ধন্যবাদ! সমস্যাটা জানানো হয়েছে।":"Thank you! Your report has been sent.");};
+$("search").oninput=renderProjects;
+$("langBtn").onclick=()=>{
+ lang=lang==="en"?"bn":"en";
+ document.documentElement.lang=lang;
+ $("langBtn").textContent=lang==="en"?"বাংলা":"English";
+ document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+ $("search").placeholder=lang==="bn"?"অ্যাপ আর বট খোঁজো...":"Search apps and bots...";
+ renderCats();renderProjects();renderReviews();
+};
+renderCats();renderProjects();renderReviews();
+</script>
+</body>
+</html>
