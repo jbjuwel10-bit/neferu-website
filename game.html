@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Thar Rush — J'Neferu Game</title><meta name="description" content="Drive the black Thar, dodge obstacles, collect coins. A free game by J'Neferu.">
+<style>*{box-sizing:border-box;margin:0}body{background:#0a0a0a;color:#f5eeda;font-family:system-ui,sans-serif;text-align:center;padding:14px}
+h1{color:#d4af37;font-size:26px;letter-spacing:2px}p{color:#b8ab8a;font-size:14px;margin:6px 0 12px}
+#wrap{max-width:420px;margin:auto}canvas{width:100%;background:#141414;border:2px solid #d4af37;border-radius:14px;touch-action:none}
+#hud{display:flex;justify-content:space-between;max-width:420px;margin:10px auto;font-weight:700;color:#d4af37}
+button{background:#d4af37;color:#111;border:0;padding:12px 26px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
+a{color:#d4af37}</style></head><body>
+<h1>THAR RUSH</h1><p>Steer with ◀ ▶ keys, or tap left / right side of the road. Dodge the blocks, grab the gold coins.</p>
+<div id="hud"><span>Score: <span id="score">0</span></span><span>Coins: <span id="coins">0</span></span><span>Best: <span id="best">0</span></span></div>
+<div id="wrap"><canvas id="c" width="420" height="560"></canvas></div>
+<p style="margin-top:12px"><button id="btn">▶ Start</button></p>
+<p><a href="/">← Back to J'Neferu</a></p>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+let run=false,over=false,score=0,coins=0,speed=4,lane=1,carX=0,obs=[],cns=[],frame=0,road=0;
+const lanes=[70,210,350];let best=+localStorage.getItem('tharBest')||0;
+document.getElementById('best').textContent=best;
+function reset(){score=0;coins=0;speed=4;lane=1;carX=lanes[1];obs=[];cns=[];frame=0;over=false}
+function drawCar(cx,cy){x.save();x.translate(cx,cy);
+x.fillStyle='#000';x.strokeStyle='#d4af37';x.lineWidth=2;
+x.beginPath();x.roundRect(-34,-58,68,116,12);x.fill();x.stroke();
+x.fillStyle='#1c1c1c';x.beginPath();x.roundRect(-28,-34,56,44,8);x.fill();x.stroke();
+x.fillStyle='#87b7c9';x.beginPath();x.roundRect(-24,-30,48,20,5);x.fill();
+x.fillStyle='#111';[-38,26].forEach(wx=>[-46,30].forEach(wy=>{x.beginPath();x.roundRect(wx,wy,12,26,4);x.fill();x.stroke()}));
+x.fillStyle='#ffe9a3';x.beginPath();x.arc(-20,-54,6,0,7);x.arc(20,-54,6,0,7);x.fill();
+x.fillStyle='#d4af37';x.font='bold 11px sans-serif';x.textAlign='center';x.fillText('THAR',0,34);
+x.restore()}
+function draw(){x.clearRect(0,0,420,560);x.fillStyle='#191919';x.fillRect(0,0,420,560);
+x.fillStyle='#242424';x.fillRect(20,0,380,560);
+x.strokeStyle='#d4af37';x.lineWidth=4;x.beginPath();x.moveTo(20,0);x.lineTo(20,560);x.moveTo(400,0);x.lineTo(400,560);x.stroke();
+x.fillStyle='#f5eeda';[140,280].forEach(lx=>{for(let y=-60;y<620;y+=90){x.fillRect(lx-3,y+(road%90),6,46)}});
+cns.forEach(c=>{x.fillStyle='#d4af37';x.beginPath();x.arc(lanes[c.lane],c.y,13,0,7);x.fill();x.fillStyle='#111';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText('N',lanes[c.lane],c.y+5)});
+obs.forEach(o=>{x.fillStyle='#7a1f1f';x.strokeStyle='#e05a5a';x.lineWidth=2;x.beginPath();x.roundRect(lanes[o.lane]-32,o.y-26,64,52,8);x.fill();x.stroke();x.fillStyle='#fff';x.font='bold 20px sans-serif';x.textAlign='center';x.fillText('✕',lanes[o.lane],o.y+7)});
+drawCar(carX,470);
+if(over){x.fillStyle='rgba(0,0,0,.72)';x.fillRect(0,0,420,560);x.fillStyle='#d4af37';x.font='bold 34px sans-serif';x.textAlign='center';x.fillText('CRASHED!',210,250);x.fillStyle='#f5eeda';x.font='20px sans-serif';x.fillText('Score '+score+'  •  Coins '+coins,210,292)}
+if(!run&&!over){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,420,560);x.fillStyle='#d4af37';x.font='bold 28px sans-serif';x.textAlign='center';x.fillText('Ready?',210,270);x.fillStyle='#f5eeda';x.font='16px sans-serif';x.fillText('Press Start',210,302)}}
+function step(){if(!run)return;frame++;road+=speed;score+=Math.round(speed/2);speed=Math.min(13,4+frame/900);
+carX+=(lanes[lane]-carX)*.22;
+if(frame%52===0)obs.push({lane:Math.floor(Math.random()*3),y:-40});
+if(frame%78===0)cns.push({lane:Math.floor(Math.random()*3),y:-30});
+obs.forEach(o=>o.y+=speed);cns.forEach(c=>c.y+=speed);
+obs=obs.filter(o=>o.y<620);cns=cns.filter(c=>c.y<620);
+for(const o of obs){if(Math.abs(lanes[o.lane]-carX)<52&&Math.abs(o.y-470)<72){run=false;over=true;best=Math.max(best,score);localStorage.setItem('tharBest',best);document.getElementById('best').textContent=best;document.getElementById('btn').textContent='↻ Play Again'}}
+cns=cns.filter(c=>{if(Math.abs(lanes[c.lane]-carX)<46&&Math.abs(c.y-470)<66){coins++;score+=50;return false}return true});
+document.getElementById('score').textContent=score;document.getElementById('coins').textContent=coins;
+draw();if(run)requestAnimationFrame(step)}
+function move(d){lane=Math.max(0,Math.min(2,lane+d))}
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();move((e.clientX-r.left)<r.width/2?-1:1)});
+document.getElementById('btn').onclick=()=>{reset();run=true;document.getElementById('btn').textContent='▶ Driving…';step()};
+draw();
+</script></body></html>
